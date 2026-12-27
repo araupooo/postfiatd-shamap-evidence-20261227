@@ -1,0 +1,289 @@
+{
+  "digest": "ef18f41591862393d03149bc31cf3e3a9d5703a5262c09b6bb08eb84101223f5",
+  "model": "synthetic SHAMap branch/hash-order model; does not execute postfiatd",
+  "overall_pass": true,
+  "passed": 56,
+  "results": [
+    {
+      "detail": "ok",
+      "name": "nibble-even-depth-high",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "nibble-odd-depth-low",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "nibble-range-0-15",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "depth-mask-one-nibble",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "depth-mask-full",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "node-id-masks-key",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "node-id-depth-clamp-high",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "deserialize-node-id-ok",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "deserialize-node-id-wrong-size",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "deserialize-node-id-depth-too-big",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "deserialize-node-id-unmasked",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "prefix-domain-separation",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "account-state-leaf-hash-includes-key",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "tx-leaf-hash-excludes-key",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "tx-meta-leaf-hash-includes-key",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "leaf-kind-separation",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "empty-inner-hash-zero",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "inner-hash-branch-order-matters",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "inner-hash-zero-fill-equivalence",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "is-branch-bitmask",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "branch-count-popcount",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "compressed-wire-below-12",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "full-wire-at-12",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "compressed-wire-roundtrip",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "compressed-wire-bad-position",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "empty-tree-root-zero",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "single-leaf-root-nonzero",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "insert-order-independence",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "update-changes-root",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "delete-restores-root",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "delete-missing-noop",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "shared-prefix-deep-split",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "leaves-sorted-by-key",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "proof-path-verifies",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "proof-path-wrong-root",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "proof-path-tampered-leaf",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "proof-path-empty-fails",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "proof-path-too-long-fails",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "missing-nodes-all-unknown",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "missing-nodes-cap",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "missing-nodes-none-when-known",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "missing-nodes-full-below-prunes",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "missing-nodes-stale-generation",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "add-known-node-useful",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "add-known-node-hash-mismatch",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "add-known-node-empty-branch",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "add-known-node-leaf-position-mismatch",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "add-known-node-not-synching-duplicate",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "fetch-cache-before-db",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "fetch-db-before-filter",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "fetch-missing-nt-none",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "fetch-missing-throws",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "cow-shared-node-unchanged",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "delta-detects-difference",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "invariant-inner-hash-iff-nonempty",
+      "pass": true
+    },
+    {
+      "detail": "ok",
+      "name": "invariant-leaf-hash-nonzero",
+      "pass": true
+    }
+  ],
+  "total": 56
+}
