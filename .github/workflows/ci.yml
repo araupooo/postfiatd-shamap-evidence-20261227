@@ -1,0 +1,57 @@
+name: evidence
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run harness and assert overall pass
+        run: |
+          python3 evidence/2026-12-27-shamap/harness/model.py > /tmp/harness.json 2> /tmp/harness.log
+          python3 - <<'PY'
+          import json
+          with open("/tmp/harness.json") as f:
+              d = json.load(f)
+          print(f"passed={d['passed']} total={d['total']} digest={d['digest']}")
+          assert d["overall_pass"], "harness did not pass"
+          assert d["passed"] == d["total"]
+          PY
+          cmp /tmp/harness.json evidence/2026-12-27-shamap/logs/harness.json
+          cmp /tmp/harness.log evidence/2026-12-27-shamap/logs/harness.log
+
+      - name: Verify upstream pin anchors
+        run: bash evidence/2026-12-27-shamap/scripts/verify-upstream-pin.sh
+
+      - name: Verify manifest
+        working-directory: evidence/2026-12-27-shamap
+        run: sha256sum -c MANIFEST.sha256
+
+      - name: Tamper detection must fail
+        run: |
+          cp -r evidence/2026-12-27-shamap /tmp/tamper-check
+          printf 'X' >> /tmp/tamper-check/REPORT.md
+          cd /tmp/tamper-check
+          if sha256sum -c MANIFEST.sha256; then
+            echo "tamper was not detected" >&2
+            exit 1
+          fi
+          echo "tamper detected as expected"
+
+      - name: Clean clone rerun
+        uses: actions/checkout@v4
+        with:
+          path: clean-clone
+
+      - name: Verify clean clone outputs byte-identical
+        run: |
+          cd clean-clone
+          python3 evidence/2026-12-27-shamap/harness/model.py > /tmp/clone-harness.json 2> /tmp/clone-harness.log
+          cmp /tmp/clone-harness.json evidence/2026-12-27-shamap/logs/harness.json
+          cmp /tmp/clone-harness.log evidence/2026-12-27-shamap/logs/harness.log
+          cd evidence/2026-12-27-shamap
+          sha256sum -c MANIFEST.sha256
